@@ -1,0 +1,44 @@
+
+
+Wie wird bewertet?
+Hier findet ihr die detaillierte Bewertungsauflistung. Keine Sorge wenn euch Begriffe noch nicht bekannt sind, wir werden uus
+alles gemeinsam ansehen. Wir werden auch noch besprechen, ob die Team/Einzel-Bewertung noch angepasst werden sollte.
+Projektbericht (66%) (Abgabe am 15.12.26, 21:00 Uhr)
+• Geforderter Inhalt auf Folgeseite
+Präsentation (33%) (Abgabe am 15.12.26, 21:00 Uhr, Datei in repo hinterlegen), (5-10 min pro Gruppenmitglied) (am
+16.12.26)
+Funktionalität und Umsetzung der Applikation (Schwerpunkt auf die Entscheidungen und Entwicklungen der
+Machine Learning Anteile)
+Szenario: Präsentation des MVP beim Kunden und Darstellung der Funktion, Erkenntnisse, Probleme, etc.
+Verteidigung
+Das Projekt muss eine Software aus folgenden Prozessschritten bestehen:
+Datenimport aus externer Quelle
+Datenverarbeitung
+Inference eines selbst trainierten Modells
+Zum Produktziel passende Ergebnisausgabeе
+Der abzugebende Projektbericht bezieht sich maßgeblich auf diese Prozessschritte. Wählt eine Idee, die nicht viel Arbeit
+darüber hinaus schafft (kein Schwerpunkt auf Frontend, Datenbeschaffung, Datenhaltung, etc.)
+
+Projektbericht (66%, Abgabe am 15.12.26, 21:00 Uhr,.pdf Dokumentation), Seitenanzahl ergibt sich aus Aufgabenstellungen.
+Aufgabenstellungen entsprechen jeweils einem der folgenden Aufgabenpunkte:
+Projektbeschreibung
+Use Cases mit Use Case Diagramm
+Quality Tree mit Qualitätsszenarien
+Eventstorming
+Lernparadigma und ML - Aufgabentyp
+Datenqualität
+Ausgewählte Metriken mit Begründung
+Drei Lösungsansätze für ML Problem (einfach bis komplex)
+Pipelineplanung
+Abgeleitete Bottlenecks aus erster Inference Pipeline
+Datenbeschaffung
+Ergebnisse erste Data Exploration
+Wahl und Begründung der Vektorisierung
+Features und Labels begründen und hinzufügen
+Ermittlung einfachstes ML Modell
+Erkenntnisse aus erster Heuristik Pipeline in einem Folgemodell umsetzen für das MVP
+Modellbewertung (Passende Methoden wählen aus: Bias/Variance Tradeoff, Confusion Matrix, ROC Curve, Calibaration
+Curve, top-K Methode, Feature Importance, Black Box Explainers)
+Bewertung Feature Importance
+Erkenntnisse und Bottlenecks aus ML Modell Inference Pipeline ableiten
+Data Flow Debuggen umsetzen und beschreiben
