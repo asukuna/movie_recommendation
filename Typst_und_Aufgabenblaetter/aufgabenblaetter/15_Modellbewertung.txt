@@ -1,0 +1,38 @@
+Bias und Variance:
+Je komplexer das Modell, desto mehr passt es sich an den Trainingsdatensatz an und performt schlecht bei neuen Daten 
+(overfitting)
+Je Simpler das Modell, desto schlechter performt das Modell auf den Trainingsdaten und der Unterschied zum Testdatensatz 
+nimmt ab (underfitting)
+Das Optimum liegt hier in der MItte und muss über verschiedene Modellkomplexitäten ermittelt werden
+Quelle: https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff#/media/File:Bias_and_variance_contributing_to_total_error.svg
+Was ist eine Confusion Matrix und wie wende ich sie an?:
+Wichtig bei Datensätzen mit vielen verschiedenen Klassen oder sehr unbalancierten Datensätzen
+Auch bei hohen Genauigkeitswerten des MOdells kann bei einseitigen Datensätzen eine schlechte Modellperformance 
+vorliegen
+Kann auch bei mehreren Klassen als KxK Matrix erstellt werden
+Quelle:https://glassboxmedicine.com/2019/02/17/measuringperformance-the-confusion-matrix/
+Quelle: https://www.evidentlyai.com/classificationmetrics/confusion-matrix
+Betrachtung einzelner Datenpunkte mit der Top-k Methode:
+Es bietet sich an, wieder anhand einzelner Datenpunkte mehr über die Modellperformance zu lernen
+Man sucht in einem überschaubaren Datensatz die Datenpunkte mit..
+dem besten prediction-Ergebnis
+dem schlechtesten prediction-Ergebnis
+dem unsichersten prediction-Ergebnis
+Hierzu bietet sich die bei vielen Modellen verfügbaren Wahrscheinlichkeitswerte an
+Beste predictions:
+Hieran lernt man die Stärken des Modells und kann ableiten, welche Features die Datenpunkte gemein haben um damit 
+diese besonders erfolgreichen Features besser nutzen zu können
+Schlechteste Predictions:
+Falsch vorhergesagte Datenpunkte mit einer hohen Wahrscheinlichkeit
+An diesen Datenpunkten kann man erkennen, welche Features eventuell für eine gute Vorhersage fehlen
+Unsicherste Predictions:
+Datenpunkte, die mit einer großen Unsicherheit vorhergesagt wurden (Wahrscheinlichkeit nahe 50%)
+Unsichere Vorhersagen im Trainingssatz sind oft ein Zeichen für sich widersprechende Labels
+Wurden zwei ähnliche Datenpunkte verschieden gelabelt, versuch dies das Modell auszugleichen
+Unsichere Vorhersagen im Validierungsdatensatz, die ein Mensch leicht labeln kann sind oft ein Zeichen dafür, das dieser 
+Datenpunkt-Typ im Trainingssatz nicht repräsentiert ist
+Aufgabenstellung:
+Bewertet die Ergebnisse eures ersten ML Modells mit den in den Vorlesungsunterlagen gezeigten oder anderen sinnhaften
+Methoden.
+Leitet aus den Ergebnissen ab, wie gut euer erstes ML Setup bereits funktioniert und was etwaige Bottlenecks sein könnten.
+Umfang für Dokumentation: 1 Seite

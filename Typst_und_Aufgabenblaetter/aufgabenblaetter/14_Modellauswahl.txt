@@ -1,0 +1,77 @@
+Wir haben nun einen Datensatz, haben erste Bottlenecks identifiziert und mit einer Heuristik grundsätzliche Erkenntnisse für 
+das Produktziel erlangt. Als nächstes wollen wir nun ein Modell mit den aufbereiteten Daten trainieren und evaluieren:
+Es ist nicht ratsam, sehr viele verschiedenen Modelle gleichzeitig zu trainieren und zu untersuchen!
+Wir wollen ein passendes, möglichst simples Modell für die erste Iteration auswählen
+Diese Modlel können mit folgenden Kriterien identifiziert werden:
+Einfache Modelle:
+Ein einfaches Modell sollte...
+schnell zu implementieren sein:
+Hier empfiehlt es sich ein Modell zu wählen, das gut dokumentiert und oft genutzt wird (Keras, scikit-learn)
+Wir wollen keinen zusätzlichen Workload damit generieren, dass wir Modelle wählen, die schwer zu 
+implementieren sind, das ist in den meisten Fällen unnötig!
+verständlich sein:
+Erklärbarkeit und Interpretierbarkeit beschreiben die Möglichkeit eines Modells, die Gründe und Zusammenhänge 
+für die Vorhersagen offen zu legen
+Wählt man ein Modell, bei dem relevante Features herausgearbeitet werden können, kann dies die Entwicklung 
+deutlich beschleunigen.
+Logistische Regression oder Entschiedungsbäume bieten Metriken zur Feature-Importance
+einfach zu deployen sein:
+Das Produktziel darf nicht durch die Komplexität des Preprocessings oder des trainierten Modells verfehlt werden, 
+indem die Antwortzeit zu groß wird.
+Wir müssen das Training schnell genug durchführen können um der Freshness Anforderung entsprechen zu 
+können
+Beispiel für eine Entscheidungsmatrix:
+Modellname
+Decision Tree
+(scikit-learn)
+CNN (Keras)
+Transformer
+(pers. github
+Repo)
+Implenetierungs-Aufwand Verständlichkeit Deployment-Aufwand
+"Einfachheit"
+Score
+Weit
+verbreitet
+geprüfte
+Implementierung
+FeatureImportance
+extrahierbar
+Einfach zu
+deboggen
+Inference
+Zeit
+Training Zeit
+5/5 5/5 4/5 4/5 5/5 5/5 28/30
+4/5 5/5 3/5 3/5 3/5 2/5 20/30
+2/5 1/5 0/5 0/5 2/5 1/5 6/30
+==> Es können noch viele Modelle in Frage kommen auf Basis der Simplizität. Wir müssen die Muster der Daten 
+betrachten, welche wir bei der Data Exploration erarbeitet haben um weiter entscheiden zu können!
+Von Mustern zu Modellen:
+Datenmuster und herausgearbeitete Features sollten die Modellentscheidung fundieren. Folgende Muster die folgenden 
+Beispiele veranschaulichen ein mögliches Vorgehen:
+Wir wollen die Größenordnung von Features ignorieren:
+Viele Modelle gewichten größere Features stärker als kleinere
+Deshalb müssen wir entweder die Features Standardisieren, sofern das Modell hierauf enmpfindlich reagiert 
+(z.Bsp. neuronale Netze), oder
+Modelle wählen, die unempfindlich hierauf reagieren (z.Bsp. Decision Trees, Random Forests)
+Lineare Beziehungen zwischen Features und Zielgröße
+Vermuten wir einen linearen Zusammenhang zeischen der Feature-Kombination und unserer Zielgröße, können 
+wir auf Modelle zugreifen, die diesen Zusammenhang voraussetzen: z.Bsp. lin. Regression für kontinuierliche 
+Zielgrößen oder log. Regression für Kategorisierungen
+Vermuten wir einen komplexeren Zusammenhang, müssen wir auf nicht-lineare Modelle (z.Bsp. neuronale 
+Netze) zugreifen
+Es gibt einen zeitlichen Zusammenhang:
+Wenn wir mit Zeitreihen arbeiten und die Datenpunkte mit den davorliegenden Datenpunkten in Verbindung 
+stehen sollten wir Modelle wählen, die diesen Aspekt verwenden können (z.Bsp. ARIMA oder RNNs)
+Wahl für unsere Fallstudie:
+Wir wollen ein einfaches Modell, unser Datensatz besteht aus einzelnen Datenpunkten und wir haben keinen 
+zeitlichen Aspekt zwischen den Datenpunkten
+==> Aus diesen Gründen wählen wir ein beliebtes und resilientes Baselinemodell, den Random Forest Classifier
+
+Aufgabenstellung:
+Erarbeitet mit eurem Team eine Entscheidungsmatrix für die Auswahl eures ersten, einfachsten Machine Learning Modells.
+Verwendet die Vorlage aus den Folien hierzu und bewertet verschiedene Modelle, die aus eurer Sicht in Frage kommen könnten.
+Begründet kurz die Vorauswahl, setzt dann die Bewertungen in der Tabelle um und trefft eine sinnvolle Entscheidung für euer
+erstes ML Modell.
+Umfang Dokumentation: 1 Seite: Entscheidungsmatrix mit kurzer Erläuterung zu eurer Entscheidung

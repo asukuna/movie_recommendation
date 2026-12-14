@@ -1,0 +1,62 @@
+Feature Importance:
+Welche features benutzt unser model, um Vorhersagen zu treffen?
+Welche features sind besonders wertvoll und welche eher nutzlos?
+Welche Features sind "zu gut um wahr zu sein" ? (data leakage!)
+Da wir ein simples Modell verwenden, können wir die importance der Features direkt auslesen:
+Was können wir hierasu lernen?:
+Die textlänge ist das stärkste Feature => sinnhaft?
+Die anderen von uns hinzugefügten Features erscheinen nicht, sondern nur sehr gebräuchliche Wörter und Nomen
+==> Das Modell ist nicht in der Lage, unsere hinzugefügten Features sinnvoll zu verwenden!
+Black Box Explainers
+Wenn Modelle keine Funktionalität bieten um Feature Importance direkt zu ermitteln, oder die Modelle zu komplex sind um die 
+Features zu bewerten, so muss man auf Black Box Explainer ausweichen. Lösungen wie LIME (https://github.com/marcotcr/lime) 
+oder SHAP (https://github.com/shap/shap) bieten die Möglichkeit, das Verhalten von Modellen bezogen auf eine bestimmte 
+Anzahl Beispiele nachzustellen und anhand dieser vereinfachten "lokalen" Modelldarstellung die Feature Importance zu ermitteln
+Wir sehen im Ergebnis des Black Box Explainers mit 500 Beispielen, dass 
+ das Modell nicht in der Lage war über die am häufigsten genutzten 
+Wörter als Features hinaus zu Generalisieren.
+Seltene Features (im Bag of Words wenig repräsentierte Wörter) haben 
+einen Wert um 0 (Im Diagramm nicht vorkommend).
+Ein möglicher Lösungsansatz für dieses Generalisierungsproblem wäre 
+ein größerer Datensatz zum Trainieren, oder das Erstellen von häufiger 
+vorkommenden Features.
+Das Überwachen der Feature Importance ist essentiell für das 
+Entdecken von Data Leakage!
+Auch für Zeitreihenmodellierung können feature importances ermittelt werden, hier bieten jedoch nur simplere Methoden 
+direkte Extraktionen an. Bei einer Modellierung mit decision Trees muss etwas mehr Arbeit in die Erstellung von Features der 
+Zeitabhängigkeit der Datenpunkte investiert werden, aber auch hiermit kann man vor allem bei instationären Zeitreihen gute 
+Ergebnisse erzielen. Die folgende Tabelle zeigt eine kurze Übersicht zu gängigen Modellen:
+Modell
+Feature 
+Importance 
+unterstützt?
+Methode Notwendigkeit & Erstellung zusätzlicher Features
+Lineare Regression Ja Regressionskoeffizienten 
+als Maß für Wichtigkeit
+Wichtig: Features wie vergangene Werte (Lags) müssen manuell 
+erzeugt und ggf. skaliert werden. Prinzipiell erfordert es 
+aussagekräftige und lineare Features zur guten Modellierung.
+Decision Tree Ja Split-Verbesserungen in 
+Baumknoten
+Erfordert explizite Feature-Engineering z.B. Lag-Werte, saisonale 
+Indikatoren oder statistische Kennzahlen, da 
+Entscheidungsbäume keine Zeitabhängigkeit direkt modellieren.
+Random Forest Ja Aggregierte BaumFeature-Importances
+Wie Decision Tree: braucht gut vorbereitete Features durch 
+manuelles oder automatisiertes Feature-Engineering (Lags, 
+rollende Statistiken, saisonale Muster).
+AR, ARIMA Nein Kein klassisches FeatureRanking
+Traditionelle Modelle arbeiten direkt mit Zeitreihendaten, hier 
+müssen keine zusätzlichen Features erzeugt werden, außer ggf. 
+Differenzierung zur Stationarität.
+Für klassische ML-Modelle (lineare Regression, Decision Trees, Random Forests) ist Feature Engineering bei Zeitreihen essenziell, 
+da die zeitliche Abhängigkeit nicht automatisch erkannt wird. Typische Merkmale sind historische Werte (Lags), gleitende 
+Durchschnitte, Saisonalitätsindikatoren oder statistische Kennzahlen aus Fenstern der Zeitreihe. Dagegen arbeiten klassische 
+Zeitreihenmodelle wie ARIMA mit der Zeitstruktur direkt und benötigen keine explizite Konstruktion von Features
+Aufgabenstellung:
+Führt für euer erstes Machine Learning Modell eine Feature Importance Analyse durch und findet so die für euer Modell
+wichtigsten Features. Nutzt hierzu eine passende Methode aus den Vorlesungsunterlagen, oder eine sonstige geeignete
+Methode.
+Leitet vom Ergebnis ab, ob euer Modell die Features sinnhaft gewichtet oder ob ihr bei der Featurewahl noch nacharbeiten
+müsst.
+Umfang für Dokumentation: 1 Seite inklusive etwaiger Grafiken

@@ -1,0 +1,37 @@
+Daten labeln:
+Auch falls wir gelabelte Daten haben, sollten wir immer auch händisch einzelne Datenpunkte selbst labeln
+Das hilft uns, besonders bei schwachen Labels einfacher eine Validierung durchzuführen
+Hierfür bieten sich interaktive Plot Methoden wie Bokeh an
+Generell sollte man beim Labeln von Datensätzen wie folgt vorgehen:
+Datensatz in wenige,
+sinnhafte Cluster separieren
+Einige Datenpunkte pro
+Cluster händisch labeln
+Vorgehen beim Labeln
+analysieren und dadurch
+Features und Trends
+ableiten
+Preprocessing Strategie
+anpassen
+==> Durch händisches Labeln und iteratives Updaten der Cluster entwickeln wir ein besseres Gefühl für die 
+Zusammenhänge und können Trends ableiten! Das ist wichtig, damit wir mögliche Biases vor dem Modelltraining 
+entdecken und beheben können.
+Wir können unseren Vektorisierten Daten Features hinzufügen, um damit eine neue UMAP Darstellung zu generieren. Für die 
+Feature Suche wir das schwache Label "Beantwortet(Unbeantwortet" verwendet:
+Hier wird die 2D Darstellung unserer Datenpunkte 
+ausschließlich auf Basis des vektorisierten Textes der Fragen 
+dargestellt
+Hier wird die UMAP Darstellung unserer Datenpunkte mit 
+hinzugefügten Features (Textlänge, Vorhandensein von 
+Fragezeichen und Vorhandensein von Aktionswörtern) gezeigt.
+Wir sehen, dass wir dadurch Cluster geschaffen haben, manche 
+davon haben bereits überwiegend unbeantwortete Fragen, was 
+vielversprechen ist.
+
+Aufgabenstellung:
+Erarbeitet im Team, bezüglich euren Labels und Features folgendes:
+Überlegt euch und dokumentiert, wie ihr den bestehenden Datensatz um sinnvolle händisch hinzugefügte Labels erweitern
+könnt.
+Leitet von eurem Vorgehen ein weiteres Feature für euren Datensatz ab und erarbeitet, wie ihr es erstellen könnt und warum
+ihr es wählt
+Umfang für Dokumentation: 1 Seite

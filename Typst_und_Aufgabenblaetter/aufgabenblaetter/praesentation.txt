@@ -1,0 +1,78 @@
+Rahmen für die Präsentationsprüfung
+Jede Gruppe hat ein Zeitfenster von 20 Minuten: 15 Minuten Präsentation, danach 5 Minuten
+Diskussion.
+• Vortrag: Alle Gruppenmitglieder präsentieren mit etwa gleichem Redeanteil.
+• Zeit: Nach 15 Minuten
+• Folien: Ladet eure Folien am Abend vor der Prüfung in Moodle hoch (15.12., 21 Uhr)
+Inhalt und Gliederung
+Haltet euch an diese sechs Blöcke in dieser Reihenfolge. Die Minutenangaben sind Richtwerte. Jeder
+Block entspricht einem Kriterium in der Bewertung.
+Block Zeit Was ihr zeigt Bezug zum Bericht
+1 Produkt und
+Use Case
+2
+Min.
+Problem, Nutzer, wichtigster Use Case,
+wichtigstes Qualitätsszenario
+Projektbeschreibung, Use Cases,
+Quality Tree
+2 ML-Problem
+und Daten
+3
+Min.
+Lernparadigma und Aufgabentyp,
+gewählte Metrik mit Begründung,
+Datenquelle, wichtigste Erkenntnis zur
+Datenqualität und aus der Exploration
+Lernparadigma, Metriken,
+Datenqualität,
+Datenbeschaffung, Data
+Exploration
+3
+Entwicklungsweg
+4
+Min.
+Die drei Lösungsansätze, das einfachste
+Modell bzw. die Heuristik, was ihr daraus
+für das MVP gelernt habt, die
+wichtigsten Entscheidungen zu
+Vektorisierung, Features und Labels
+Lösungsansätze, Vektorisierung,
+Features und Labels, einfachstes
+Modell, Folgemodell für das MVP
+4 Live-Demo
+2
+Min.
+Die Inference-Pipeline des MVP an
+einem konkreten Beispiel, von der
+Eingabe bis zur Vorhersage
+Pipelineplanung, InferencePipeline
+5
+Modellbewertung
+3
+Min.
+2 bis 3 passende Bewertungsmethoden,
+das Ergebnis im Vergleich zum
+einfachsten Modell, die Bewertung der
+Feature Importance
+Modellbewertung, Feature
+Importance
+6 Bottlenecks und
+Ausblick
+1
+Min.
+Die wichtigsten Bottlenecks, Grenzen des
+Modells und der nächste sinnvolle Schritt
+Bottlenecks aus erster InferencePipeline und aus dem ML-Modell
+Nicht wiederholen: Eventstorming, die vollständige Pipelineplanung und Details der
+Datenbeschaffung stehen im Bericht. Zeigt sie nur, wenn ihr damit eine Entscheidung erklärt.
+Pflichtelemente
+Diese vier Elemente müssen in jeder Präsentation vorkommen.
+1. Steckbrief-Folie (Folie 2): Eine Folie mit Produktziel, Nutzergruppe, Lernparadigma,
+Aufgabentyp, Hauptmetrik und Zielwert.
+2. Ergebnis-Folie: Eine Tabelle, die das einfachste Modell bzw. die Heuristik und euer MVPModell auf denselben Metriken und denselben Testdaten vergleicht.
+3. Live-Demo: Die Inference-Pipeline läuft live. Haltet ein kurzes Video (höchstens 2 Minuten)
+bereit, falls die Technik versagt. Sollte eure Pipeline aus guten Gründen nicht funktionieren,
+haltet diese Begründung vor (es gibt nicht zwingend Abzug, wenn ihr sehr gut begründen
+könnt).
+4. Redeanteile: Jede Person präsentiert mindestens einen inhaltlichen Block.

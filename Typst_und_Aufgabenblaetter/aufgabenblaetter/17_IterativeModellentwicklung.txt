@@ -1,0 +1,67 @@
+Data Inference Modelling Produkt
+Vorgehen bei der Entwicklung eines ML-Projekts:
+Projektbeschreibung
+Use Cases +
+Diagramm
+Quality Tree mit
+Szenarien
+Software
+Architektur
+User Stories mit
+Akzeptanzkriterien
+Lernparadigma
+und MLAufgabentyр
+Datenverfügbarkeit
+klären
+Lösungsansätze
+erarbeiten
+Pipelineplanung
+Inference
+Pipeline
+umsetzen
+Bottleneck
+ableiten
+Implemetierung
+einfachstes ML
+Modell
+Data
+Exploration
+Featurewahl
+und
+Vektorisierung
+Modellbewertung und
+-auswahl
+Coding des
+Gesamtprojekts
+Problematik beim Iterieren durch ML Pipelines:
+ML Pipelines können völlig fehlerfrei durch laufen und dennoch völlig fehlerhaft sein, da eventuell Datenleckage oder schlechte
+Featureauswahl nicht erkannt wird. Im vergleich zu klassischer Softwareentwicklung gibt es hier keine wirkliche Sicherheit, dass die
+momentan untersuchte Pipeline korrekt läuft:
+Klassische Software
+kein Crash
+Tests bestanden
+Unit Tests
+Integrationstests
+Regressionstests
+==> 80%ige Sicherheit, dass
+Applikation korrekt funktioniert
+ML Software
+kein Crash
+Tests bestanden
+Unit Tests
+Integrationstests
+Regressionstests
+Distributionstests
+Modell Backtests
+Accuracy, Precision, Recall
+==> 20%ige Sicherheit, dass
+Applikation korrekt funktioniert
+Um eine fundiert Aussage über die Richtigkeit einer ML Applikation treffen zu können, bietet sich ein progressives Vorgehen an:
+zunächst sollte man den data flow validieren, danach die Lernfähigkeit des Modells und danach die Generalisierungsfähigkeit.
+Aufgabenstellung iterative Modellentwicklung
+Führt nun mit den gesammelten Erkenntnissen aus euren Bottlenecks und weiteren
+Entwicklungsschritten eine Modelliteration durch. Tut dies je nach Entscheidung bei den Bottlenecks
+auf der Modellseite oder der Produktseite. Begründet die Verbesserungsschritte und Dokumentiert die
+aus der neuen Version erhaltenen Erkenntnisse wie zuvor. Ziel ist es aus eurer Dokumentation hierzu
+die nächsten Iterationsschritte ableiten zu können.
+Dieser Teil soll ca. 2 Seiten im Bericht einnehmen.

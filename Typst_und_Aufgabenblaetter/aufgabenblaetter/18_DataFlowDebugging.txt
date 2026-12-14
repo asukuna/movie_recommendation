@@ -1,0 +1,152 @@
+Vorgehen beim debuggen von ML Applikationen:
+Data Flow
+beliebiger Output
+Modell
+Training Generalisierung
+Trainingsziel Test Output
+Modell Modell
+Processing Processing Processing
+Rohdaten Traingsdaten Testdaten
+Data Flow
+Überprüfung des Data Handlings vom Input zum Output mit wenigen Datensätzen, die man händisch überwachen kann:
+Einige repräsentative Beispiele aus dem Datensatz auswählen
+kann.
+Das Modell eine Vorhersage für die gewählten Beispiele tätigen lassen
+Das Modell an den gewählten Beispielen trainieren
+Mit den ersten beiden Schritten können wir belegen, dass der generelle Datenfluss korrekt ist und ein Output generiert werden
+Mit dem letzten Punkt können wir belegen, dass das Modell fähig ist, ein Mapping von einem gegebenen Datensatz zu lernen.
+Innerhalb des Data Flows gibt es mehrere sinnhafte Stellen, an denen die Daten überprüft werden sollten:
+Daten laden nach Modellvorgaben Bereinigung Feature Generierung Modell
+formattieren
+Rohdaten/
+Datenquelle
+geladener
+Datensatz
+bereinigter
+Datensatz
+prozessierter
+Datensatz
+formatierter
+Datensatz Output
+<||now id=9-
+Body="Hello 8quot
+world 8 quote"/->
+now id=6
+Body="Hello 8quot
+world 8 quote"
+"Hello" [0,0,1,0,...,0,1] Label: "Schlechte
+Frage"
+"world"
+<||now id="7- now id=7
+Die obenstehende Abbildung zeigt beispielhaft für unsere Fallstudie (und für die meisten gewöhnlichen Data Pipelines) sinnhafte
+Überwachungspunkte für die verarbeiteten Daten.
+Daten laden
+Die von APIs oder Quelldateien geladenen Datensätze müssen gewissen Kriterien entsprechen und plausibel sein, damit das Modell
+mit Ihnen arbeiten kann. Sind Fehlstellen enthalten, Sind numerische Werte über alle Datenpunkte konstant, sind numerische Werte
+oder Kategorien enthalten, die nicht sinnhaft oder in der Dokumentation enthalten sind?
+Sobald wir sicher sein können, dass der Datensatz den Erwartungen entspricht, können wir mit dem nächsten Schritt fortfahren.
+Bereinigung und Feature Auswahl
+Der nächste Schritt in den meisten Datenpipelines ist die Entfernung von nicht benötigten Informationen. Hier sollten alle Daten
+entfernt werden, die vom Model nicht verwendet werden oder zu jener Zeit in der späteren Anwendung noch nicht zur Verfügung
+stehen. Jedes feature das wir hier entfernen ist ein möglicher Prädiktor für das Modell, somit sollte dies nur nach fundierter Feature
+Auswahl geschehen.
+Beim Monitoring dieses Schrittes sollten wir sicher sein, dass im bereinigten und reduzierten Datensatz keine wichtigen
+Informationen verloren gegangen sind, alle nicht benötigten Informationen entfernt wurden und keine extra Informationen mehr
+enthalten sind, die die Modellperformance künstlich durch Datenleckage "boosten".
+Feature Erstellung
+Die Werte von vorhandenen und neu erstellten Features müssen vorhanden und plausibel sein. Das ist anspruchsvoll, da die
+"Plausibilität" von Werten für jedes Feature anders sein kann und dessen Prüfung in der Regel Fachwissen benötigt. Zu diesem
+Zeitpunkt muss nicht die Importance der Features geprüft werden, sondern nur deren Werte hinsichtlich der Anwendung im Modell.
+Datenformatierung
+Bei ML Applikationen mit Supervised Learning Lernparadigmen müssen die zusätzlich zum Input verwendeten Labels für das Modell
+verständlich gemacht werden. Datenversatz zwischen den formatierten Labels und der erwünschten Modellvorhersage ist eine
+häufige Fehlerquelle. Dies kann zum Beispiel durch falsch eingeschätzte Skalen oder Fehlern bei der Vektorisierung der Labels
+entstehen. Vor allem bei one-hot Encoding kann bei langen Vektoren ein Fehler um nur eine Stelle der "1" im Vektor zu einem völlig
+falschen Trainingseffekt des Modells führen.
+Dieser Fehler kann sehr schwer zu detektieren sein, da die meisten ML Modelle trotz falschen Inhaltes ein Ergebnis generieren und
+sich versuchen bestmöglich an die falschen Inhalte anzupassen.
+Modell Output
+Nun wird anhand der Beispieldatensätze die Modellausgabe überprüft. Hierzu sind folgende Fragen und Tests hilfreich, um
+eventuelle bisher unentdeckte Fehler bei der Datenausgabe zu entdecken:
+• Hat die Ausgabe zum Beispiel das richtige Format? Erwarten wir zum Beispiel ein Array mit 2 Werten und wir erhalten 3, usw.
+Wenn wir das Modell mit sehr wenigen Datenpunkten trainieren, passt sich der Modell Output an diese Datenpunkte an? Wenn
+nicht, ist das ein Hinweis auf falsch formatierte oder fehlerhafte Daten.
+Andert sich der Modell Output bei verschiedenen Checkpoints während des Trainings? Falls nein, verwendet das Modell die
+Eingabedaten vermutlich nicht korrekt, oder wir haben ein unpassendes Modell gewählt oder es falsch angewandt.
+Systematisierung
+Die bisherigen Validierungen sind ein guter Start, jedoch werden sich Datenpipelines oft ändern und nach einem ersten händischen
+validierungsdurchlauf sollten wir die Überprüfung systematischer und wenn möglich automatisiert durchführen. Hierzu nutzt man
+am besten die Werkzeuge aus dem Software Engineering, um die Pipeline zu Modularisieren und danach einzelne Module zu testen:
+So wie reguläre Software auch, profitiert Machine Learning von modularer Organisation: jedes separierte Modul kann unabhängig
+getestet werden. Das macht das Detektieren von Fehlern nach Änderungen in der Pipeline oder den Datensätzen überhaupt erst in
+der Praxis möglich. => Separation of Concerns
+Machine Learning Code testen
+Machine Learning Code zu testen ist wie schon besprochen deutlich schwieriger als dies bei regulärer, analytischer Software
+umzusetzen.
+Machine Learning Code besteht hauptsächlich aus Code, in dem nicht der Kern eines Projekts steckt: das Training und das Modell
+selbst nehmen oft nur wenige Zeilen Code ein. Der überwiegende Teil des Projekts besteht aus Datenbeschaffung, Pre- oder Postprocessing. Erfahrungsgemäß entstehend genau dort auch die meisten Fehler, welche übe die erste Iteration heraus unentdeckt
+bleiben.
+=> Diese Datenverarbeitungsschritte gut in Tests abzubilden ist somit Grundvoraussetzung für ein in der Praxis resilientes Machine
+Learning Projekt!
+Modularisierte Pipeline und Tests
+Rohdaten/
+Datenquelle
+Ingestion
+(Parser) Bereinigung Feature
+Generierung Modellierung Output
+TEST A TEST B
+-Vorhandensein
+Datentyp
+NaN Werte
+Verteilung
+Vorhandensein
+Datentyp
+-Format
+Verteilung
+TEST C
+- Format
+- Datentyp
+-Verteilung
+Ingestion: Test A
+In der Regel beziehen wir unsere Daten von externen oder internen Quellen, in denen die Daten serialisiert abliegen. Für einen
+resilienten Ablauf in der Praxis ist es Grundvoraussetzung, dass diese Daten bei jeder Verwendung korrekt und vollständig sind.
+Nach der Ingestion müssen wir sicherstellen, dass der Parser das korrekte Format bereitstellt (z.Bsp. einen DataFrame), dass die
+wichtigen Spalten definiert sind und dass die enthaltenen Daten pro Spalte nicht komplett leer sind (NaN, Null, etc.) und dass jede
+Spalte eine Mindest-Varianz besitzt.
+Ziel dieses Tests: Sicher stellen, dass die Datengrundlage nach der Bereinigung unser Modell immer die Daten zur Verfügung
+gestellt bekommt, die es erwartet. Dies muss auch bei einer externen Anpassung der Datenquellen (z.Bsp. API Anderungen)
+funktionieren!
+Beispiele:
+def test_parser_returns_dataframe):
+"Testet, das Parser einen DataFrame ausgibt
+df = get_dfo
+assert isinstance(df, pd.DataFrame)
+ACCEPTABLE_TEXT_LENGTH_MEANS = pd.Interval(left=20, right=2000)
+des test_text_mean():
+""Validieren, dass Textlängen Mittelwert Erwartungen entspricht."
+df = df_get(
+df["text_len"] = df["body_text"].str.len()
+text_col_mean = df["text_len"].mean)
+assert text_col_mean in ACCEPTABLE_TEXT_LENGTH_MEANS
+Bereinigung und Feature Generierung: Test B
+Nachdem wir sicher gehen können, dass die Daten korrekt von den externen oder internen Quelle abgerufen und in der
+Pipeline landen, müssen wir die beiden Module Bereinigung und Feature Generierung zuverlässig testen. Hierzu haben wir
+nun viele Möglichkeiten, abhängig von unserem Machine Learning Problem. Generell sind jedoch das Vorhandensein der
+erwarteten Features, die korrekten Datentypen, das Format und die Verteilung der Features wichtig.
+Ziel des Test: Sicher stellen, dass alle Änderungen an unserer Pipeline, welche zu einer ungewollten Veränderung der
+Modellinputs führen, detektiert werden.
+Beispiele:
+def test feature_presence(df_with_features):
+forfeat in REQUIRED_FEATURES:
+assert feat in df_with_features.columns
+deftest_feature_type(df_with_features):
+assert df_with_features["is_question"].dtype == bool
+assert df_with_features["action_verb_full"].dtype == bool
+assert df_with_features[norm_text_len"].dtype == float
+assert df_with_features["vectors"].dtype == list
+Aufgabe Data Flow Debugging
+Entwickelt ein Konzept für das Debugging eures Data Flows innerhalb eurer letzten Inference Pipeline
+Version. Setzt dazu an sinnhaften Stellen der Pipeline Testpunkte und definiert die Tests.
+Dokumentiert zum einen die Testpunkte grafisch innerhalb einer Pipelinedarstellung eures Ablaufs
+und geht auf eure Entscheidung zu jedem Test einzeln mit wenigen Sätzen ein.
+Dieser Teil des Berichts soll ca. 2 Seiten einnehmen.
